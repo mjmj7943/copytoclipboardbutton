@@ -2,56 +2,44 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // 테마 설정을 노션 시스템 설정에 맞추기 위한 설정
-        tailwind.config = {
-            darkMode: 'media', // 브라우저/시스템 설정에 따라 다크모드 적용
-        }
+        tailwind.config = { darkMode: 'media' }
     </script>
     <style>
-        /* 슈퍼 미니멀 & 직각형 디자인 */
-        .custom-input { border-radius: 0 !important; }
-        .custom-btn { border-radius: 0 !important; }
-        body { background-color: transparent; }
+        /* 배경 투명화 및 여백 제거 */
+        body { 
+            background-color: transparent !important; 
+            margin: 0; 
+            padding: 0;
+            overflow: hidden;
+        }
+        /* 스타일: 완전 직각 */
+        .no-round { border-radius: 0 !important; }
     </style>
 </head>
-<body class="p-2">
-    <div class="max-w-md w-full mx-auto space-y-2">
-        <p class="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">이 페이지 주소 복사하기</p>
-        
-        <div class="flex shadow-sm">
+<body class="flex items-center justify-center h-screen">
+    <div class="w-full max-w-sm px-2">
+        <div class="flex shadow-none">
             <div class="relative flex-grow">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-4 w-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
                 <input id="copyingInput" readonly 
-                    class="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-100 sm:text-sm custom-input focus:outline-none" 
-                    value="">
+                    class="block w-full pl-3 pr-3 py-1.5 border border-black dark:border-white bg-transparent text-black dark:text-white text-sm no-round focus:outline-none" 
+                    value="Loading...">
             </div>
             <button id="copyBtn" 
-                class="inline-flex items-center px-4 py-2 border border-l-0 border-gray-300 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 text-gray-700 dark:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-700 transition-colors custom-btn">
-                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M8 2a1 1 0 000 2h2a1 1 0 100-2H8z"></path>
-                    <path d="M3 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6h-4.586l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L10.414 13H15v3a2 2 0 01-2 2H5a2 2 0 01-2-2V5zM15 11h2a1 1 0 110 2h-2v-2z"></path>
-                </svg>
+                class="inline-flex items-center px-4 py-1.5 border border-l-0 border-black dark:border-white bg-black dark:bg-white text-white dark:text-black hover:opacity-80 transition-opacity no-round font-bold text-xs">
+                COPY
             </button>
         </div>
     </div>
 
     <script>
-        // 1. URL 파라미터에서 주소 가져오기
         const urlParams = new URLSearchParams(window.location.search);
-        const targetUrl = urlParams.get('url') || "주소가 없습니다.";
+        const targetUrl = urlParams.get('url') || "URL missing";
         document.getElementById('copyingInput').value = targetUrl;
 
-        // 2. 복사 기능 (Fallback 포함)
         document.getElementById('copyBtn').onclick = function() {
             const input = document.getElementById('copyingInput');
-            
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(targetUrl).then(onSuccess);
             } else {
@@ -63,10 +51,8 @@
 
         function onSuccess() {
             const btn = document.getElementById('copyBtn');
-            btn.innerHTML = '<span class="text-xs font-bold">DONE</span>';
-            setTimeout(() => {
-                btn.innerHTML = '<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M8 2a1 1 0 000 2h2a1 1 0 100-2H8z"></path><path d="M3 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v6h-4.586l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L10.414 13H15v3a2 2 0 01-2 2H5a2 2 0 01-2-2V5zM15 11h2a1 1 0 110 2h-2v-2z"></path></svg>';
-            }, 1500);
+            btn.innerText = "DONE";
+            setTimeout(() => { btn.innerText = "COPY"; }, 1500);
         }
     </script>
 </body>
