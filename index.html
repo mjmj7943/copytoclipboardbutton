@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: transparent; /* 노션 배경색에 맞춤 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+        }
+        #copyBtn {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #37352f;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #copyBtn:hover {
+            background-color: #f1f1f1;
+            border-color: #d1d1d1;
+        }
+        #copyBtn:active {
+            background-color: #e9e9e9;
+            transform: translateY(1px);
+        }
+        /* 다크모드 대응 (선택 사항) */
+        @media (prefers-color-scheme: dark) {
+            #copyBtn {
+                background-color: #2f2f2f;
+                color: #ffffff;
+                border-color: #3f3f3f;
+            }
+            #copyBtn:hover { background-color: #3f3f3f; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="copyBtn">
+        <span>🔗</span> <span id="btnText">URL 복사하기</span>
+    </button>
+
+    <script>
+        document.getElementById('copyBtn').onclick = async function() {
+            // 1. 현재 브라우저 주소창의 URL (임베드된 상태이므로 부모 페이지 URL을 가져오려 시도)
+            // 하지만 보안상 직접 접근이 안 되므로, 쿼리 스트링(?url=...) 방식을 권장합니다.
+            const urlParams = new URLSearchParams(window.location.search);
+            const targetUrl = urlParams.get('url') || window.parent.location.href;
+
+            try {
+                await navigator.clipboard.writeText(targetUrl);
+                const btnText = document.getElementById('btnText');
+                const btn = document.getElementById('copyBtn');
+                
+                btnText.innerText = "복사 완료!";
+                btn.style.borderColor = "#2ecc71"; // 성공 시 초록색 테두리
+                
+                setTimeout(() => {
+                    btnText.
